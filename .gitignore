@@ -1,0 +1,15 @@
+/target/
+**/*.rs.bk
+.vscode/
+.idea/
+scaledeck_config.json
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
