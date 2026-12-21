@@ -1,4 +1,5 @@
 # ScaleDeck
+<img width="451" height="492" alt="изображение" src="https://github.com/user-attachments/assets/d003de99-37c5-47b4-9e51-2daad60d84e9" />
 
 **An open-source GPU upscaler and experimental frame generator for Windows.**
 
