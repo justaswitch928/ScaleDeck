@@ -382,6 +382,7 @@ pub struct OverlayConfig {
     pub vsync: bool,
     pub frame_gen: bool,
     pub show_hud: bool,
+    pub allow_recording: bool,
 }
 
 struct WindowSearch {
@@ -1143,7 +1144,9 @@ unsafe fn run_overlay_inner(
             None,
         )?;
         let overlay_result = (|| {
-            let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            if !config.allow_recording {
+                let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            }
             SetLayeredWindowAttributes(hwnd, COLORREF(0), 255, LWA_ALPHA)?;
             let mut graphics = Graphics::new(hwnd, config)?;
             let item = create_capture_item(target)?;

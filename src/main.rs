@@ -199,6 +199,7 @@ struct AppConfig {
     keep_aspect: bool,
     frame_gen: bool,
     show_hud: bool,
+    allow_recording: bool,
 }
 
 impl Default for AppConfig {
@@ -211,6 +212,7 @@ impl Default for AppConfig {
             keep_aspect: true,
             frame_gen: false,
             show_hud: true,
+            allow_recording: false,
         }
     }
 }
@@ -252,6 +254,9 @@ impl AppConfig {
         if let Some(value) = json_scalar(&contents, "show_hud").and_then(parse_json_bool) {
             config.show_hud = value;
         }
+        if let Some(value) = json_scalar(&contents, "allow_recording").and_then(parse_json_bool) {
+            config.allow_recording = value;
+        }
         config
     }
 
@@ -261,14 +266,15 @@ impl AppConfig {
             UpscalingMode::SharpCas => "sharp_cas",
         };
         let contents = format!(
-            "{{\n  \"mode\": \"{}\",\n  \"sharpness\": {:.3},\n  \"fps_limit\": {},\n  \"vsync\": {},\n  \"keep_aspect\": {},\n  \"frame_gen\": {},\n  \"show_hud\": {}\n}}\n",
+            "{{\n  \"mode\": \"{}\",\n  \"sharpness\": {:.3},\n  \"fps_limit\": {},\n  \"vsync\": {},\n  \"keep_aspect\": {},\n  \"frame_gen\": {},\n  \"show_hud\": {},\n  \"allow_recording\": {}\n}}\n",
             mode,
             self.sharpness,
             self.fps_limit,
             self.vsync,
             self.keep_aspect,
             self.frame_gen,
-            self.show_hud
+            self.show_hud,
+            self.allow_recording
         );
         std::fs::write(path, contents)
     }
@@ -317,6 +323,7 @@ struct ScaleDeckApp {
     vsync: bool,
     frame_gen: bool,
     show_hud: bool,
+    allow_recording: bool,
     running: bool,
     stopping: bool,
     active_session: Option<(u64, Arc<CoreApi>)>,
@@ -381,6 +388,7 @@ impl ScaleDeckApp {
             vsync: loaded_config.vsync,
             frame_gen: loaded_config.frame_gen,
             show_hud: loaded_config.show_hud,
+            allow_recording: loaded_config.allow_recording,
             running: false,
             stopping: false,
             active_session: None,
@@ -436,6 +444,7 @@ impl ScaleDeckApp {
             vsync: u32::from(self.vsync),
             frame_gen: u32::from(self.frame_gen),
             show_hud: u32::from(self.show_hud),
+            allow_recording: u32::from(self.allow_recording),
         };
         let session_id = core_api.start(config);
         if session_id == 0 {
@@ -480,6 +489,7 @@ impl ScaleDeckApp {
             keep_aspect: self.keep_aspect_ratio,
             frame_gen: self.frame_gen,
             show_hud: self.show_hud,
+            allow_recording: self.allow_recording,
         }
     }
 
@@ -695,6 +705,7 @@ impl eframe::App for ScaleDeckApp {
                     });
                     ui.add_space(6.0);
                     ui.checkbox(&mut self.show_hud, "Show FPS Overlay");
+                    ui.checkbox(&mut self.allow_recording, "Allow Screen Recording");
                 });
 
             ui.add_space(9.0);
@@ -776,9 +787,19 @@ impl Drop for ScaleDeckApp {
 }
 
 fn main() -> eframe::Result {
+    let icon = image::load_from_memory(include_bytes!("../assets/icon.jpg"))
+        .expect("failed to load embedded application icon")
+        .to_rgba8();
+    let (width, height) = icon.dimensions();
+    let icon = egui::IconData {
+        rgba: icon.into_raw(),
+        width,
+        height,
+    };
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("ScaleDeck")
+            .with_icon(icon)
             .with_inner_size([460.0, 420.0])
             .with_min_inner_size([440.0, 400.0]),
         ..Default::default()

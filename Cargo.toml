@@ -14,6 +14,7 @@ path = "src/main.rs"
 
 [dependencies]
 eframe = "0.31"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "ico"] }
 libloading = "0.8"
 windows = { version = "0.61", features = [
     "Win32_Foundation",
@@ -34,3 +35,7 @@ windows = { version = "0.61", features = [
     "Win32_System_WinRT_Graphics_Capture",
     "Win32_System_WinRT_Direct3D11",
 ] }
+
+[build-dependencies]
+winresource = "0.1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "ico"] }

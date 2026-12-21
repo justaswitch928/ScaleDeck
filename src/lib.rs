@@ -20,6 +20,7 @@ pub struct CoreConfig {
     pub vsync: u32,
     pub frame_gen: u32,
     pub show_hud: u32,
+    pub allow_recording: u32,
 }
 
 impl From<CoreConfig> for OverlayConfig {
@@ -37,6 +38,7 @@ impl From<CoreConfig> for OverlayConfig {
             vsync: config.vsync != 0,
             frame_gen: config.frame_gen != 0,
             show_hud: config.show_hud != 0,
+            allow_recording: config.allow_recording != 0,
         }
     }
 }
