@@ -1,3 +1,5 @@
+<img width="1740" height="544" alt="изображение" src="https://github.com/user-attachments/assets/b39e5c12-3d72-4b98-a638-a9588863da10" />
+
 # ScaleDeck
 <img width="451" height="492" alt="изображение" src="https://github.com/user-attachments/assets/d003de99-37c5-47b4-9e51-2daad60d84e9" />
 
