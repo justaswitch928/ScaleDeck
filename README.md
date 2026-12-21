@@ -1,7 +1,8 @@
 <img width="1740" height="544" alt="изображение" src="https://github.com/user-attachments/assets/b39e5c12-3d72-4b98-a638-a9588863da10" />
 
 # ScaleDeck
-<img width="451" height="492" alt="изображение" src="https://github.com/user-attachments/assets/d003de99-37c5-47b4-9e51-2daad60d84e9" />
+<img width="460" height="447" alt="изображение" src="https://github.com/user-attachments/assets/c6382dda-af07-4e89-b4c9-d8c1775ef287" />
+
 
 **An open-source GPU upscaler and experimental frame generator for Windows.**
 
